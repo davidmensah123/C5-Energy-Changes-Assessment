@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C5: Energy Changes End of Unit Assessment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .sticky-header { position: sticky; top: 0; z-index: 50; }
+        .feedback-box { transition: all 0.3s ease; }
+        .question-card { border-left: 4px solid #3b82f6; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen pb-20">
+
+    <!-- Header / Stats Bar -->
+    <div class="sticky-header bg-white border-b shadow-md p-4">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <div>
+                <h1 class="text-xl font-bold text-slate-800">C5: Energy Changes End of Unit Assessment</h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <div id="timer-display" class="text-2xl font-mono font-bold text-red-600 bg-red-50 px-4 py-2 rounded-lg border border-red-100 shadow-sm">
+                    30:00
+                </div>
+                <div id="live-score-panel" class="hidden sm:block text-right">
+                    <span class="text-[10px] text-slate-400 block uppercase font-bold">Progress</span>
+                    <span id="score-val" class="text-lg font-bold text-blue-600">0 / 28</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="max-w-4xl mx-auto p-4 md:p-8 space-y-10">
+
+        <!-- Question 1 -->
+        <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card" id="q1-container">
+            <div class="flex justify-between items-start mb-4">
+                <h2 class="text-lg font-bold text-slate-800">Question 1 – Comparing Reactivity of Metals (6 marks)</h2>
+                <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-1 rounded">Required Practical</span>
+            </div>
+            <p class="text-slate-700 mb-4">A student investigates the reactivity of different metals by measuring the temperature change when each metal reacts with dilute hydrochloric acid. Describe an experiment the student could use to compare the reactivity of magnesium, zinc, and iron.</p>
+            <div class="bg-slate-50 p-4 rounded-lg mb-4 text-sm text-slate-600 space-y-1 italic border-l-2 border-slate-300">
+                <p>Your answer should include:</p>
+                <ul class="list-disc ml-5">
+                    <li>the apparatus used</li>
+                    <li>how the experiment should be carried out</li>
+                    <li>how temperature change is measured and recorded</li>
+                    <li>how the results are used to compare the reactivity of the metals</li>
+                    <li>one control variable and why it is important</li>
+                </ul>
+            </div>
+            <textarea id="q1-input" class="w-full h-48 p-4 border rounded-lg bg-white focus:ring-2 focus:ring-blue-500 outline-none transition-all shadow-inner" placeholder="Type your experimental description here...">1. Using a measuring cylinder, add 10 centimetres cube of hydrochloric acid into three separate polystyrene cups and insert a thermometer to record their initial temperature.
+2. Using a scale balance, measure 5g of Mg, Zn and Fe and add each to a polystyrene cup, cover with a lid and start a stop clock.
+3. Gently stir each solution and record the final temperature once the temperature stops increasing.
+4. Subtract the initial from the final temperature to calculate the temperature change.
+5. The metal with the biggest temperature change is the most reactive.</textarea>
+            <div id="q1-feedback" class="feedback-box mt-4 hidden"></div>
+        </section>
+
+        <!-- Question 2 -->
+        <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card" id="q2-container">
+            <h2 class="text-lg font-bold text-slate-800 mb-4">Question 2 – Exothermic Reactions in Everyday Life (4 marks)</h2>
+            <p class="text-slate-700 mb-4">Many everyday processes, such as hand warmers and combustion reactions, are exothermic. Explain what is meant by an exothermic reaction.</p>
+            <div class="bg-slate-50 p-4 rounded-lg mb-4 text-sm text-slate-600 space-y-1 italic border-l-2 border-slate-300">
+                <p>Your answer should refer to:</p>
+                <ul class="list-disc ml-5">
+                    <li>energy transfer</li>
+                    <li>the temperature of the surroundings</li>
+                    <li>bond breaking and bond forming</li>
+                </ul>
+            </div>
+            <textarea id="q2-input" class="w-full h-32 p-4 border rounded-lg bg-white focus:ring-2 focus:ring-blue-500 outline-none shadow-inner" placeholder="Explain energy and bonds...">In an exothermic reaction, more energy is given off when bonds form in the products than energy absorbed when bonds are broken in the reactants. 
+exothermic reactions cause the temperature of the surroundings to increase.</textarea>
+            <div id="q2-feedback" class="feedback-box mt-4 hidden"></div>
+        </section>
+
+        <!-- Question 3 -->
+        <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card" id="q3-container">
+            <h2 class="text-lg font-bold text-slate-800 mb-4">Question 3 – Bond Energy Calculations (6 marks)</h2>
+            <p class="text-slate-700 mb-4">Ammonia is produced on a large scale in industry using the Haber process: <strong>N₂ + 3H₂ → 2NH₃</strong></p>
+            
+            <div class="overflow-x-auto mb-6">
+                <table class="w-full text-sm text-left border">
+                    <thead class="bg-slate-100">
+                        <tr>
+                            <th class="p-2 border">Bond</th>
+                            <th class="p-2 border">Bond energy (kJ mol⁻¹)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="p-2 border font-mono">N≡N</td><td class="p-2 border">945</td></tr>
+                        <tr><td class="p-2 border font-mono">H–H</td><td class="p-2 border">436</td></tr>
+                        <tr><td class="p-2 border font-mono">N–H</td><td class="p-2 border">391</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">1. Energy to break bonds (reactants):</label>
+                        <div class="flex items-center gap-2">
+                            <input type="number" id="q3a-input" class="w-full p-2 border rounded bg-slate-50 focus:bg-white" placeholder="kJ">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">2. Energy released (products):</label>
+                        <div class="flex items-center gap-2">
+                            <input type="number" id="q3b-input" class="w-full p-2 border rounded bg-slate-50 focus:bg-white" placeholder="kJ">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">3. Overall energy change:</label>
+                        <div class="flex items-center gap-2">
+                            <input type="number" id="q3c-input" class="w-full p-2 border rounded bg-slate-50 focus:bg-white" placeholder="kJ">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">4. Reaction type & Reason:</label>
+                        <select id="q3d-input" class="w-full p-2 border rounded bg-slate-50 focus:bg-white">
+                            <option value="">Select type...</option>
+                            <option value="exo">Exothermic (Energy released > Energy absorbed)</option>
+                            <option value="endo">Endothermic (Energy absorbed > Energy released)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div id="q3-feedback" class="feedback-box mt-4 hidden"></div>
+        </section>
+
+        <!-- Question 4 -->
+        <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card" id="q4-container">
+            <h2 class="text-lg font-bold text-slate-800 mb-4">Question 4 – Hydrogen Fuel Cells (6 marks)</h2>
+            <p class="text-slate-700 mb-4">Hydrogen fuel cells are increasingly used to power electric vehicles because they produce electricity without releasing carbon dioxide. Explain how a hydrogen fuel cell produces electricity.</p>
+            <div class="bg-slate-50 p-4 rounded-lg mb-4 text-sm text-slate-600 space-y-1 italic border-l-2 border-slate-300">
+                <p>Your answer should include:</p>
+                <ul class="list-disc ml-5">
+                    <li>the reactions at the anode and cathode</li>
+                    <li>the half-equations</li>
+                    <li>how electrons move through the external circuit</li>
+                    <li>one advantage of using hydrogen fuel cells compared to burning fossil fuels</li>
+                </ul>
+            </div>
+            <textarea id="q4-input" class="w-full h-48 p-4 border rounded-lg bg-white focus:ring-2 focus:ring-blue-500 outline-none shadow-inner" placeholder="Explain the fuel cell mechanism...">1. Hydrogen fuel cells produce electricity by reacting hydrogen and oxygen to produce water, which is not environmentally harmful compared to fossil fuels.
+2. At the anode, hydrogen is oxidised 
+3. At the cathode, oxygen is reduced.
+4. Anode reaction:  2H2 ------> 4H+ + 4e
+5. Cathode reaction:  4H+ + O2 + 4e  -----> 2H2O
+6. The overall reaction: 2H2 + O2 -----> 2H2O</textarea>
+            <div id="q4-feedback" class="feedback-box mt-4 hidden"></div>
+        </section>
+
+        <!-- Question 5 -->
+        <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card" id="q5-container">
+            <h2 class="text-lg font-bold text-slate-800 mb-4">Question 5 – Rechargeable and Non-Rechargeable Cells (6 marks)</h2>
+            <p class="text-slate-700 mb-4">Different types of cells are used to power electronic devices. Compare rechargeable cells and non-rechargeable cells.</p>
+            <div class="bg-slate-50 p-4 rounded-lg mb-4 text-sm text-slate-600 space-y-1 italic border-l-2 border-slate-300">
+                <p>In your answer, you should consider:</p>
+                <ul class="list-disc ml-5">
+                    <li>energy changes in the reactions</li>
+                    <li>whether the reactions are reversible</li>
+                    <li>typical uses of each type of cell</li>
+                    <li>environmental impacts</li>
+                </ul>
+            </div>
+            <textarea id="q5-input" class="w-full h-40 p-4 border rounded-lg bg-white focus:ring-2 focus:ring-blue-500 outline-none shadow-inner" placeholder="Compare the two cell types...">They are both electrochemical cells consisting of electrodes and electrolyte.
+The reactions in rechargeable cells can be reversed, but the reactions in non-rechargeable cells can't.
+Rechargeable cells pollute the environment less compared to non-rechargeable cells since they can be used for a long time.
+Rechargeable cells are less expensive in the long term compared to non-rechargeable cells.</textarea>
+            <div id="q5-feedback" class="feedback-box mt-4 hidden"></div>
+        </section>
+
+        <!-- Controls -->
+        <div class="flex flex-col md:flex-row gap-4 pt-6">
+            <button onclick="submitWorksheet()" id="submit-btn" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg transition-all active:scale-95">
+                Submit Worksheet for Marking
+            </button>
+            <button onclick="resetWorksheet()" class="md:w-1/3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-4 rounded-xl transition-all">
+                Reset All Answers
+            </button>
+        </div>
+
+        <!-- Final Results Overlay -->
+        <div id="results-overlay" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md hidden flex items-center justify-center p-4 z-[100]">
+            <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl p-8 transform transition-all">
+                <h2 class="text-2xl font-black text-center text-slate-800 mb-8">Worksheet Assessment Result</h2>
+                
+                <div class="flex justify-around items-center mb-8">
+                    <div class="text-center">
+                        <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Marks</p>
+                        <p id="res-score" class="text-4xl font-black text-slate-800">0/28</p>
+                    </div>
+                    <div class="h-12 w-px bg-slate-100"></div>
+                    <div class="text-center">
+                        <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Percentage</p>
+                        <p id="res-percent" class="text-4xl font-black text-slate-800">0%</p>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-8 rounded-2xl text-center shadow-xl mb-8">
+                    <p class="text-xs opacity-70 uppercase tracking-widest font-bold mb-1">Grade Awarded</p>
+                    <p id="res-grade" class="text-7xl font-black italic">U</p>
+                </div>
+
+                <button onclick="closeResults()" class="w-full bg-slate-800 text-white py-4 rounded-xl font-bold hover:bg-slate-900 transition-all">Review Examiner's Feedback</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        let timeLeft = 30 * 60;
+        let timerInterval;
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const mins = Math.floor(timeLeft / 60);
+                const secs = timeLeft % 60;
+                const display = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                const timerEl = document.getElementById('timer-display');
+                timerEl.innerText = display;
+                
+                if (timeLeft < 300) {
+                    timerEl.classList.replace('text-red-600', 'animate-pulse');
+                    timerEl.classList.add('bg-red-100');
+                }
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    submitWorksheet();
+                }
+            }, 1000);
+        }
+
+        function displayFeedback(id, marks, max, tips) {
+            const box = document.getElementById(`${id}-feedback`);
+            box.classList.remove('hidden');
+            const colorClass = marks === max ? 'bg-green-50 text-green-800 border-green-200' : marks > 0 ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-red-50 text-red-800 border-red-200';
+            
+            box.className = `feedback-box mt-4 p-4 rounded-xl border ${colorClass} shadow-sm`;
+            box.innerHTML = `
+                <div class="flex justify-between items-center mb-2 border-b border-current pb-2">
+                    <span class="font-bold flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                        Examiner's Feedback
+                    </span>
+                    <span class="font-mono text-xl font-black">${marks}/${max}</span>
+                </div>
+                <div class="text-sm leading-relaxed">
+                    ${tips.length > 0 ? `<ul class="list-disc ml-5 space-y-1"><li>${tips.join('</li><li>')}</li></ul>` : '<p class="font-medium">Model answer. Well explained.</p>'}
+                </div>
+            `;
+        }
+
+        function submitWorksheet() {
+            clearInterval(timerInterval);
+            let totalMarks = 0;
+
+            const q1 = document.getElementById('q1-input').value.toLowerCase();
+            let m1 = 0; let t1 = [];
+            if (q1.includes("polystyrene cup") || q1.includes("beaker") || q1.includes("thermometer")) m1++; else t1.push("Specify apparatus (thermometer, polystyrene cup).");
+            if (q1.includes("volume") && (q1.includes("acid") || q1.includes("hydrochloric"))) m1++; else t1.push("State specific volume of acid used.");
+            if (q1.includes("initial temperature") || q1.includes("starting temperature")) m1++;
+            if (q1.includes("highest temperature") || q1.includes("maximum temperature")) m1++;
+            if (q1.includes("temperature rise") || q1.includes("calculate") || q1.includes("difference")) m1++;
+            if (q1.includes("same mass") || q1.includes("surface area") || q1.includes("scale balance") || q1.includes("5g")) m1++; else t1.push("Control the mass of metal.");
+            displayFeedback('q1', m1, 6, t1);
+            totalMarks += m1;
+
+            const q2 = document.getElementById('q2-input').value.toLowerCase();
+            let m2 = 0; let t2 = [];
+            if (q2.includes("transfer") && q2.includes("surroundings")) m2++;
+            if (q2.includes("temperature") && (q2.includes("increase") || q2.includes("rises"))) m2++;
+            if (q2.includes("bond making") || q2.includes("forming bonds") || q2.includes("bonds form")) m2++;
+            if (q2.includes("given off") || q2.includes("released") || q2.includes("more energy")) m2++;
+            if (m2 < 4) t2.push("Ensure you mention energy released during bond forming is greater than energy needed to break.");
+            displayFeedback('q2', m2, 4, t2);
+            totalMarks += m2;
+
+            let m3 = 0; let t3 = [];
+            const r3a = parseFloat(document.getElementById('q3a-input').value);
+            const r3b = parseFloat(document.getElementById('q3b-input').value);
+            const r3c = Math.abs(parseFloat(document.getElementById('q3c-input').value));
+            const r3d = document.getElementById('q3d-input').value;
+            if (r3a === 2253) m3 += 2; else t3.push("Reactants sum: (1x945) + (3x436) = 2253");
+            if (r3b === 2346) m3 += 2; else t3.push("Products sum: (2x3x391) = 2346");
+            if (r3c === 93) m3++;
+            if (r3d === 'exo') m3++;
+            displayFeedback('q3', m3, 6, t3);
+            totalMarks += m3;
+
+            const q4 = document.getElementById('q4-input').value.toLowerCase();
+            let m4 = 0; let t4 = [];
+            if (q4.includes("oxidised") || q4.includes("oxidation")) m4++;
+            if (q4.includes("reduced") || q4.includes("reduction")) m4++;
+            if (q4.includes("2h2") && q4.includes("4h+")) m4++;
+            if (q4.includes("o2") && q4.includes("2h2o")) m4++;
+            if (q4.includes("anode") && q4.includes("cathode")) m4++;
+            if (q4.includes("not environmentally harmful") || q4.includes("no co2")) m4++;
+            if (m4 < 6) t4.push("Include specific half-equations and state where oxidation/reduction occurs.");
+            displayFeedback('q4', m4, 6, t4);
+            totalMarks += m4;
+
+            const q5 = document.getElementById('q5-input').value.toLowerCase();
+            let m5 = 0; let t5 = [];
+            if (q5.includes("reversible") && q5.includes("can't") || q5.includes("reversed")) m5 += 2;
+            if (q5.includes("pollute less") || q5.includes("environment")) m5++;
+            if (q5.includes("electrochemical cells") || q5.includes("electrodes")) m5++;
+            if (q5.includes("expensive") || q5.includes("long term")) m5++;
+            if (q5.includes("used for a long time")) m5++;
+            if (m5 < 6) t5.push("Compare both types across reversibility, environmental impact, and cost/use.");
+            displayFeedback('q5', m5, 6, t5);
+            totalMarks += m5;
+
+            showGrade(totalMarks);
+        }
+
+        function showGrade(total) {
+            const percent = (total / 28) * 100;
+            let grade = 'U';
+
+            if (percent >= 75) grade = '9';
+            else if (percent >= 70) grade = '8';
+            else if (percent >= 60) grade = '7';
+            else if (percent >= 50) grade = '6';
+            else if (percent >= 45) grade = '5';
+            else if (percent >= 40) grade = '4';
+            else if (percent >= 30) grade = '3';
+            else if (percent >= 20) grade = '2';
+            else if (percent >= 10) grade = '1';
+            else grade = 'U';
+
+            document.getElementById('res-score').innerText = `${total}/28`;
+            document.getElementById('res-percent').innerText = `${Math.round(percent)}%`;
+            document.getElementById('res-grade').innerText = grade;
+            document.getElementById('score-val').innerText = `${total} / 28`;
+            document.getElementById('results-overlay').classList.remove('hidden');
+        }
+
+        function closeResults() {
+            document.getElementById('results-overlay').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetWorksheet() {
+            if (confirm("This will clear all answers. Proceed?")) location.reload();
+        }
+
+        window.onload = startTimer;
+    </script>
+</body>
+</html>
